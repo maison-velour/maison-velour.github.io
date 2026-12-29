@@ -22,6 +22,21 @@
     </article>`).join("");
   MV.activer(rangees);
 
+  /* ---------- une nuit Velours ---------- */
+  const nuit = $("#nuit"), heure = $("#nuit-heure"), nb = $("#nuit-barre"), etapes = $$(".etape-nuit");
+  const ion = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    etapes.forEach(x => x.classList.toggle("active", x === e.target));
+    const l = +e.target.dataset.l;
+    if (heure.textContent !== e.target.dataset.h) {
+      heure.classList.add("change");
+      setTimeout(() => { heure.textContent = e.target.dataset.h; heure.classList.remove("change"); }, 250);
+    }
+    nb.style.width = ((l + 1) / etapes.length) * 100 + "%";
+    nuit.style.setProperty("--nuit", l / (etapes.length - 1));
+  }), { rootMargin: "-45% 0px -45% 0px" });
+  etapes.forEach(e => ion.observe(e));
+
   /* ---------- quiz ---------- */
   const Q = [
     { q: "Votre couple, en ce moment ?", r: [

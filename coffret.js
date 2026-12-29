@@ -16,11 +16,19 @@
   $("#f-prix").textContent = c.prix + " €";
   $("#f-texte").textContent = c.texte;
   $("#f-contenu").innerHTML = c.contenu.map(o => `<li><b>${o.nom}</b><span>${o.detail}</span></li>`).join("");
+  $("#f-nuit-titre").textContent = "Une nuit avec " + c.nom;
+  $("#f-nuit").innerHTML = c.nuit.map(([h, t]) => `<li><span>${h}</span><p>${t}</p></li>`).join("");
   $("#payer").textContent = `Précommander · ${c.prix} €`;
 
-  const v = VARIANTES[id];
-  $("#galerie").innerHTML = [1, 2, 3].map(n =>
-    `<div class="media ${n === 1 ? v : n === 2 ? "v3" : "v2"}" data-src="photos/${id}-${n}.jpg" data-alt="Coffret ${c.nom}, vue ${n}" ${n === 1 ? `data-titre="${c.nom}"` : ""}></div>`).join("");
+  const v = VARIANTES[id], VAR = [v, "v3", "v2"];
+  const vue = n => `<div class="media principale ${VAR[n - 1]}" data-src="photos/${id}-${n}.jpg" data-alt="Coffret ${c.nom}, vue ${n}" data-titre="${c.nom}"></div>`;
+  $("#galerie").innerHTML = vue(1) + `<div class="vignettes">${[1, 2, 3].map(n =>
+    `<button class="${n === 1 ? "actif" : ""}" data-n="${n}" aria-label="Vue ${n}"><div class="media ${VAR[n - 1]}" data-src="photos/${id}-${n}.jpg"></div></button>`).join("")}</div>`;
+  $$(".vignettes button").forEach(b => b.onclick = () => {
+    $(".galerie .principale").outerHTML = vue(+b.dataset.n);
+    $$(".vignettes button").forEach(x => x.classList.toggle("actif", x === b));
+    MV.activer($("#galerie"));
+  });
 
   $("#autres").innerHTML = Object.entries(D).filter(([k]) => k !== id).map(([k, o]) => `
     <a href="coffret.html?c=${k}">
