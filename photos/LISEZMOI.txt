@@ -1,0 +1,17 @@
+PHOTOS MAISON VELOURS
+Déposez les photos ici avec exactement ces noms : elles remplacent automatiquement
+les fonds « satin » du site. Format JPG, environ 2000 px de large, moins de 500 Ko
+(compresser sur squoosh.app).
+
+hero.jpg            Accueil, plein écran, paysage : écrin ouvert sur satin, lumière basse
+                    (ou hero.mp4 : courte vidéo silencieuse en boucle, à indiquer dans index.html)
+ecrin.jpg           Accueil, portrait 4:5 : détail du ruban / de la carte manuscrite
+
+decouverte-1.jpg    Coffret Découverte, portrait 4:5 : vue principale
+decouverte-2.jpg    Carré : détail (cartes, carte QR)
+decouverte-3.jpg    Carré : ambiance (mains, table, verre de vin)
+coquin-1.jpg / coquin-2.jpg / coquin-3.jpg   Même logique (huile, bougie, liens de satin)
+eros-1.jpg / eros-2.jpg / eros-3.jpg         Même logique (bougie de massage, bijou, chocolats)
+
+Conseils : fond sombre (drap noir ou bordeaux), une seule source de lumière de côté,
+gros plans sur les matières, des mains mais pas de visages, même cadrage pour les 3 coffrets.

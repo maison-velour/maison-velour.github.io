@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffret — Maison Velours</title>
+<meta name="description" content="Coffret de Saint-Valentin Maison Velours, en édition limitée.">
+<meta name="theme-color" content="#0c0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0a0a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Didot,Georgia,serif' font-size='38' fill='%23efe7dd'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="annonce" id="annonce">Précommandes jusqu'au 7 février · Envoi discret</div>
+<header class="nav">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html#collection">Collection</a></li>
+      <li><a href="index.html#jeu">Le jeu</a></li>
+      <li><a href="index.html#faq">Questions</a></li>
+    </ul>
+    <a href="index.html" class="logo">Maison Velours</a>
+    <a href="#commander" class="lien droite">Précommander</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="fiche">
+    <div class="galerie" id="galerie"></div>
+
+    <div class="infos">
+      <p class="ariane"><a href="index.html#collection">Collection</a> / <span id="f-ariane"></span></p>
+      <span class="num" id="f-num"></span>
+      <h1 id="f-nom"></h1>
+      <p class="accroche" id="f-accroche"></p>
+      <div class="ligne-prix"><span class="prix" id="f-prix"></span><span>TTC · livraison suivie</span></div>
+      <p class="texte" id="f-texte"></p>
+
+      <h2>Dans l'écrin</h2>
+      <ul class="contenu-liste" id="f-contenu"></ul>
+
+      <h2 id="commander">Votre mot</h2>
+      <p style="color:var(--gris);font-size:.88rem;margin-bottom:1.2rem">Nous le recopions à la main sur la carte glissée dans l'écrin.</p>
+      <div class="champ"><label for="m-pour">Pour</label><input type="text" id="m-pour" maxlength="22" placeholder="Son prénom, ou un surnom"></div>
+      <div class="champ">
+        <label for="m-msg">Message</label>
+        <textarea id="m-msg" rows="3" maxlength="200" placeholder="Ce soir, c'est moi qui décide."></textarea>
+        <div class="compteur"><span id="m-compte">0</span> / 200</div>
+        <div class="puces" id="idees">
+          <button type="button">Ce soir, c'est moi qui décide.</button>
+          <button type="button">Ouvre-moi quand nous serons seuls.</button>
+          <button type="button">J'ai encore envie de toi, comme au premier jour.</button>
+        </div>
+      </div>
+      <div class="champ"><label for="m-de">Signé</label><input type="text" id="m-de" maxlength="22" placeholder="Votre prénom, ou un mystère"></div>
+      <div class="champ">
+        <label>Écriture</label>
+        <div class="puces" id="styles">
+          <button type="button" data-s="manuscrit" class="actif">Manuscrite</button>
+          <button type="button" data-s="serif">Classique</button>
+        </div>
+      </div>
+
+      <div class="carte-zone">
+        <div class="carte" id="carte">
+          <div class="cote recto"><span class="pour">Pour</span><div class="nom" id="c-pour">vous</div><span class="sig">MAISON VELOURS</span></div>
+          <div class="cote verso"><div class="msg manuscrit" id="c-msg">Ce soir, c'est moi qui décide.</div><div class="sign" id="c-de">Un mystère</div></div>
+        </div>
+        <p>Touchez la carte pour la retourner</p>
+      </div>
+
+      <button class="btn btn-or btn-plein" id="payer">Précommander</button>
+      <div class="rassure"><span>Paiement sécurisé Stripe</span><span>Expédié du 3 au 10 février</span><span>Colis neutre</span></div>
+
+      <div class="faq" style="margin-top:2.4rem">
+        <details><summary>Livraison et discrétion</summary><p>Envoi suivi entre le 3 et le 10 février, dans un carton neutre sans mention du contenu. Toute précommande passée avant le 7 février arrive avant le 14 en France métropolitaine.</p></details>
+        <details><summary>Retours</summary><p>Un coffret encore scellé peut être retourné sous 14 jours. Les produits intimes descellés ne sont ni repris ni échangés, pour des raisons d'hygiène. Un produit abîmé à la livraison est remplacé.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding:2rem 0 7rem;border-top:1px solid var(--ligne)">
+    <div class="entete" style="margin:3rem 0 2.4rem"><h2 style="font-size:2.4rem">Les autres coffrets</h2></div>
+    <div class="autres" id="autres"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Maison Velours</span>
+    <nav>
+      <a href="cgv.html">Conditions de vente</a>
+      <a href="mentions.html">Mentions légales</a>
+      <a data-email href="#">Contact</a>
+    </nav>
+    <p class="legal">Vente réservée aux personnes majeures. Photographies non contractuelles. © 2027 Maison Velours.</p>
+  </div>
+</footer>
+
+<div class="cta-mobile" id="cta-mobile"><a href="#commander" class="btn btn-or">Précommander</a></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="commun.js"></script>
+<script src="coffret.js"></script>
+</body>
+</html>

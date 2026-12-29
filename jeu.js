@@ -159,7 +159,7 @@
       c.style.left = Math.random() * 100 + "%";
       c.style.fontSize = 14 + Math.random() * 22 + "px";
       c.style.animationDelay = Math.random() * .6 + "s";
-      if (c.textContent === "✦") c.style.color = "var(--or)";
+      if (c.textContent === "✦") c.style.color = "var(--creme)";
       z.appendChild(c); setTimeout(() => c.remove(), 3400);
     }
   }
@@ -314,10 +314,10 @@
     seg.forEach((txt, i) => {
       cx.beginPath(); cx.moveTo(R, R);
       cx.arc(R, R, R, i * a - Math.PI / 2, (i + 1) * a - Math.PI / 2);
-      cx.fillStyle = i % 2 ? "#3b0a16" : "#6e1426"; cx.fill();
-      cx.strokeStyle = "rgba(201,164,92,.6)"; cx.lineWidth = 2; cx.stroke();
+      cx.fillStyle = i % 2 ? "#2a0a10" : "#5c1424"; cx.fill();
+      cx.strokeStyle = "rgba(239,231,221,.35)"; cx.lineWidth = 2; cx.stroke();
       cx.save(); cx.translate(R, R); cx.rotate(i * a + a / 2 - Math.PI / 2);
-      cx.textAlign = "right"; cx.fillStyle = "#f5ece4"; cx.font = "italic 26px 'Cormorant Garamond', Georgia, serif";
+      cx.textAlign = "right"; cx.fillStyle = "#f5ece4"; cx.font = "italic 22px 'Bodoni Moda', Didot, serif";
       const mots = txt.split(" "), l1 = [], l2 = [];
       if (txt.length <= 14) l1.push(...mots);
       else mots.forEach(m => ((l1.join(" ").length < txt.length / 2 - 1) && !l2.length ? l1 : l2).push(m));
@@ -325,8 +325,8 @@
       if (l2.length) cx.fillText(l2.join(" "), R - 26, 24);
       cx.restore();
     });
-    cx.beginPath(); cx.arc(R, R, 46, 0, 7); cx.fillStyle = "#c9a45c"; cx.fill();
-    cx.fillStyle = "#2a0d13"; cx.font = "italic 34px 'Cormorant Garamond', Georgia, serif"; cx.textAlign = "center"; cx.fillText("MV", R, R + 11);
+    cx.beginPath(); cx.arc(R, R, 46, 0, 7); cx.fillStyle = "#efe7dd"; cx.fill();
+    cx.fillStyle = "#0c0a0a"; cx.font = "italic 32px 'Bodoni Moda', Didot, serif"; cx.textAlign = "center"; cx.fillText("V", R, R + 11);
   }
   function ouvrirRoue() {
     $("#roue-qui").textContent = moi();
@@ -355,7 +355,7 @@
     const [a, b] = S.coeurs;
     const g = a === b ? null : (a > b ? 0 : 1);
     $("#fin-eyebrow").textContent = `Fin de partie · ${a} ♥ contre ${b} ♥`;
-    $("#fin-titre").innerHTML = g === null ? 'Égalité <span class="script">parfaite.</span>' : `${S.noms[g]} <span class="script">l'emporte.</span>`;
+    $("#fin-titre").innerHTML = g === null ? "Égalité<br><em>parfaite.</em>" : `${S.noms[g]}<br><em>l'emporte.</em>`;
     $("#fin-txt").textContent = g === null
       ? "Chacun choisit un gage pour l'autre. La nuit vous appartient."
       : `${S.noms[g]} choisit le dernier gage de la soirée, et ${S.noms[1 - g]} n'a pas le droit de jouer son joker.`;
@@ -365,7 +365,7 @@
   }
   function finDemo() {
     $("#fin-eyebrow").textContent = "Fin de la démo";
-    $("#fin-titre").innerHTML = 'La suite est <span class="script">dans le coffret.</span>';
+    $("#fin-titre").innerHTML = "La suite est<br><em>dans l'écrin.</em>";
     $("#fin-txt").textContent = "Les niveaux Sensuel et Brûlant, les liens de satin, la roue complète et le mode Télécommande vous attendent dans les coffrets Maison Velours.";
     $("#fin-actions").innerHTML = '<a class="btn btn-or" href="index.html#coffrets">Voir les coffrets</a><button class="btn btn-ligne" id="rejouer">Rejouer la démo</button>';
     $("#rejouer").onclick = () => { S.tour = 1; S.coeurs = [0, 0]; S.jokers = [2, 2]; afficherTour(); };
