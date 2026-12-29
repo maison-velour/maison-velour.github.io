@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merci — Maison Velours</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0809">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav solide"><div class="wrap"><a href="index.html" class="logo"><span>Maison <em>Velours</em></span></a><a href="index.html#coffrets" class="btn btn-ligne">Les coffrets</a></div></header>
+<main class="final" style="min-height:100vh;display:grid;place-items:center">
+  <div class="wrap">
+    <span class="eyebrow">Précommande confirmée</span>
+    <h2>Merci. <span class="script">Le secret est bien gardé.</span></h2>
+    <p style="color:#d8c6bf;max-width:34em;margin:-1rem auto 2.4rem">Vous recevez à l'instant un reçu par e-mail. Votre coffret sera assemblé à la main, puis expédié entre le 3 et le 10 février dans un colis neutre, avec un numéro de suivi.</p>
+    <p style="color:var(--gris);font-size:.9rem;margin-bottom:2.4rem">Une question ? Écrivez-nous : <a data-email style="color:var(--or-clair)"></a></p>
+    <a href="jeu.html?demo=1" class="btn btn-or">Patienter avec la démo du jeu</a>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>document.querySelectorAll("[data-email]").forEach(a=>{a.href="mailto:"+VELOURS.email;a.textContent=VELOURS.email});localStorage.removeItem("mv-message");</script>
+<footer><div class="wrap"><a href="index.html" class="logo"><span>Maison <em>Velours</em></span></a><nav><a href="cgv.html">Conditions de vente</a><a href="mentions.html">Mentions légales</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le jeu Velours — Maison Velours</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0809">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b0a16'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='34' fill='%23c9a45c'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#3b0a16,var(--noir) 70%) fixed}
+  .app{width:min(460px,100%);margin:0 auto;min-height:100svh;padding:max(1.4rem,env(safe-area-inset-top)) 1.3rem 2rem;display:flex;flex-direction:column}
+  .ecran{display:none;flex:1;flex-direction:column;animation:entre .6s var(--ease)}
+  .ecran.on{display:flex}
+  .haut{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem}
+  .haut .logo{font-size:1.15rem}.haut .logo svg{width:28px;height:28px}
+  .centre{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .centre h1{font-size:2.8rem;margin:.8rem 0 1rem}
+  .centre h1 .script{font-family:var(--script);color:var(--or);font-size:1.2em}
+  .centre p{color:#d8c6bf;margin-bottom:2rem}
+  .pile{display:flex;flex-direction:column;gap:.8rem}
+  .pile .btn{justify-content:center}
+  input.code{text-align:center;letter-spacing:.25em;text-transform:uppercase;font-size:1.1rem}
+  .err{color:#ff9a9a;font-size:.85rem;min-height:1.3em;margin-top:.4rem}
+  .niveaux{display:grid;gap:.7rem}
+  .niv{border:1px solid var(--ligne);border-radius:6px;padding:1rem 1.2rem;text-align:left;display:flex;justify-content:space-between;align-items:center;transition:all .3s}
+  .niv b{font-family:var(--serif);font-weight:400;font-size:1.5rem;display:block}
+  .niv small{color:var(--gris);font-size:.8rem}
+  .niv .flammes{color:var(--or);letter-spacing:.1em}
+  .niv.actif{border-color:var(--or);background:rgba(201,164,92,.1)}
+  .niv.verrou{opacity:.38;pointer-events:none}
+  .niv.verrou .flammes::after{content:" 🔒"}
+  .regle{font-size:.82rem;color:var(--gris);border-left:2px solid var(--or);padding:.4rem 0 .4rem 1rem;text-align:left;margin:1.4rem 0}
+  .bascule{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--ligne);border-radius:6px;padding:1rem 1.2rem;margin-top:.7rem;text-align:left}
+  .bascule b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+  .bascule small{display:block;color:var(--gris);font-size:.8rem}
+  .inter{width:50px;height:28px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;flex-shrink:0;transition:background .3s}
+  .inter::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--creme);transition:transform .3s var(--ease)}
+  .inter.on{background:var(--rubis)}.inter.on::after{transform:translateX(22px)}
+
+  /* écran de jeu */
+  .score{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+  .score .j{display:flex;flex-direction:column;align-items:center;min-width:5.5rem;opacity:.5;transition:opacity .4s}
+  .score .j.on{opacity:1}
+  .score .j b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+  .score .j span{color:var(--or);font-size:.85rem;letter-spacing:.1em}
+  .score .tour{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);text-align:center}
+  .tour-de{text-align:center;margin:.6rem 0 1.2rem}
+  .tour-de .eyebrow{display:block}
+  .tour-de h2{font-family:var(--script);font-size:3rem;color:var(--or-clair);line-height:1.2}
+  .choix-type{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .choix-type button{border:1px solid var(--ligne);border-radius:8px;padding:1.2rem .6rem;transition:all .3s;background:rgba(59,10,22,.25)}
+  .choix-type button:active{transform:scale(.97)}
+  .choix-type button b{display:block;font-family:var(--serif);font-weight:400;font-size:1.55rem}
+  .choix-type button small{color:var(--gris);font-size:.75rem}
+  .choix-type button.large{grid-column:span 2}
+  .choix-type button:hover{border-color:var(--or)}
+
+  .zone-carte{perspective:1200px;flex:1;display:flex;align-items:center;justify-content:center;min-height:380px}
+  .jcarte{width:100%;max-width:340px;aspect-ratio:3/4;position:relative;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+  .jcarte.vue{transform:rotateY(180deg)}
+  .jcarte .f{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.6rem;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+  .jcarte .dos{background:linear-gradient(150deg,var(--bordeaux),#22060c);border:1px solid rgba(201,164,92,.5)}
+  .jcarte .dos::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,164,92,.3);border-radius:10px}
+  .jcarte .dos span{font-family:var(--script);font-size:3.4rem;color:var(--or-clair)}
+  .jcarte .face-c{background:var(--creme);color:#2a0d13;transform:rotateY(180deg)}
+  .jcarte .face-c .type{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--rubis);margin-bottom:1.2rem}
+  .jcarte .face-c .txt{font-family:var(--serif);font-size:1.55rem;line-height:1.3;font-style:italic}
+  .jcarte .face-c .chrono{margin-top:1.4rem;font-family:var(--serif);font-size:2.6rem;color:var(--bordeaux);cursor:pointer}
+  .jcarte .face-c .chrono small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gris)}
+  .jcarte.tele .face-c{background:linear-gradient(160deg,#1d0509,#3b0a16);color:var(--creme);border:1px solid var(--or)}
+  .jcarte.tele .face-c .type{color:var(--or)}
+  .actions-carte{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.2rem;opacity:0;pointer-events:none;transition:opacity .5s .6s}
+  .actions-carte.on{opacity:1;pointer-events:auto}
+  .actions-carte .btn{justify-content:center;padding:1em 1em}
+
+  /* dés */
+  .des{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+  .de{width:96px;height:96px;border-radius:16px;background:var(--creme);color:#2a0d13;display:grid;place-items:center;text-align:center;
+      font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.15;padding:.5rem;box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 -4px 0 rgba(0,0,0,.08)}
+  .de.roule{animation:roule .7s var(--ease)}
+  @keyframes roule{0%{transform:rotate(0) scale(.8)}40%{transform:rotate(200deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+  .phrase-des{font-family:var(--serif);font-size:1.6rem;text-align:center;font-style:italic;min-height:4em;margin-top:.6rem}
+
+  /* roue */
+  .roue-zone{position:relative;width:min(330px,82vw);aspect-ratio:1;margin:1rem auto}
+  .roue-zone canvas{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.8,.18,1);border-radius:50%;box-shadow:0 0 0 3px var(--or),0 30px 60px rgba(0,0,0,.6)}
+  .roue-zone .pointe{position:absolute;top:-10px;left:50%;translate:-50%;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--or-clair);z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+  .roue-res{text-align:center;font-family:var(--serif);font-size:1.6rem;font-style:italic;min-height:2.6em}
+
+  .bas-jeu{display:flex;justify-content:space-between;margin-top:1.4rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .bas-jeu button{letter-spacing:inherit;text-transform:inherit}
+  .bas-jeu button:hover{color:var(--or-clair)}
+  .coeurs{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+  .coeurs i{position:absolute;bottom:-40px;font-style:normal;color:var(--rubis);animation:monte 2.6s ease-in forwards}
+  @keyframes monte{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gOr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ead3a0"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#8f6d30"/></linearGradient>
+  <symbol id="mono" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="none" stroke="url(#gOr)" stroke-width="1"/><circle cx="40" cy="40" r="33" fill="none" stroke="url(#gOr)" stroke-width=".5"/><text x="40" y="51" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="32" fill="url(#gOr)">MV</text></symbol>
+</defs></svg>
+
+<div class="app">
+  <!-- 1. Code -->
+  <section class="ecran" id="e-code">
+    <div class="haut"><a href="index.html" class="logo"><svg><use href="#mono"/></svg><span>Maison <em>Velours</em></span></a></div>
+    <div class="centre">
+      <span class="eyebrow">Le jeu Velours</span>
+      <h1>Jouons <span class="script">à deux.</span></h1>
+      <p>Entrez le code inscrit sur la carte de votre coffret.</p>
+      <div class="pile">
+        <input type="text" class="code" id="code" placeholder="VELOURS-…" autocomplete="off" autocapitalize="characters">
+        <div class="err" id="code-err"></div>
+        <button class="btn btn-or" id="code-ok">Ouvrir le jeu</button>
+        <a href="jeu.html?demo=1" class="btn btn-ligne">Essayer la démo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Réglages -->
+  <section class="ecran" id="e-joueurs">
+    <div class="haut"><a href="index.html" class="logo"><svg><use href="#mono"/></svg><span>Maison <em>Velours</em></span></a><span class="eyebrow" id="badge-pack"></span></div>
+    <span class="eyebrow">Qui joue ce soir ?</span>
+    <div class="pile" style="margin:1rem 0 1.6rem">
+      <input type="text" id="j1" maxlength="16" placeholder="Premier prénom">
+      <input type="text" id="j2" maxlength="16" placeholder="Second prénom">
+    </div>
+    <span class="eyebrow" style="margin-bottom:1rem">Température</span>
+    <div class="niveaux" id="niveaux">
+      <button class="niv actif" data-n="doux"><div><b>Doux</b><small>Complicité, regards, premiers frissons</small></div><span class="flammes">✦</span></button>
+      <button class="niv" data-n="sensuel"><div><b>Sensuel</b><small>Caresses, murmures, vêtements en option</small></div><span class="flammes">✦✦</span></button>
+      <button class="niv" data-n="brulant"><div><b>Brûlant</b><small>Liens de satin, huile, plus aucun filtre</small></div><span class="flammes">✦✦✦</span></button>
+    </div>
+    <div class="bascule" id="bascule-tele" style="display:none">
+      <div><b>Mode Télécommande</b><small>Des cartes surprises pour le bijou connecté du coffret Éros</small></div>
+      <div class="inter" id="inter-tele"></div>
+    </div>
+    <p class="regle"><strong>Règle d'or :</strong> chacun peut dire « joker » ou « stop » à tout moment, sans avoir à se justifier. Le jeu s'arrête dès que l'un de vous le souhaite.</p>
+    <button class="btn btn-or" id="lancer" style="justify-content:center">Commencer</button>
+  </section>
+
+  <!-- 3. Choix du tour -->
+  <section class="ecran" id="e-tour">
+    <div class="score">
+      <div class="j" id="s1"><b></b><span></span></div>
+      <div class="tour" id="num-tour"></div>
+      <div class="j" id="s2"><b></b><span></span></div>
+    </div>
+    <div class="tour-de"><span class="eyebrow" id="niv-label"></span><h2 id="qui"></h2></div>
+    <div class="choix-type">
+      <button data-t="verite"><b>Vérité</b><small>On se confie</small></button>
+      <button data-t="action"><b>Action</b><small>On passe aux gestes</small></button>
+      <button data-t="defi"><b>Défi</b><small>Contre la montre</small></button>
+      <button data-t="des"><b>Les dés</b><small>Le hasard décide</small></button>
+      <button data-t="roue" class="large"><b>La roue des envies</b><small>Tournez, et advienne que pourra</small></button>
+    </div>
+    <div class="bas-jeu">
+      <button id="monter">Monter la température ↑</button>
+      <button id="finir">Terminer</button>
+    </div>
+  </section>
+
+  <!-- 4. Carte -->
+  <section class="ecran" id="e-carte">
+    <div class="tour-de"><span class="eyebrow" id="carte-pour"></span></div>
+    <div class="zone-carte">
+      <div class="jcarte" id="jcarte">
+        <div class="f dos"><span>Velours</span></div>
+        <div class="f face-c"><div class="type" id="c-type"></div><div class="txt" id="c-txt"></div><div class="chrono" id="c-chrono" hidden></div></div>
+      </div>
+    </div>
+    <div class="actions-carte" id="act-carte">
+      <button class="btn btn-ligne" id="joker">Joker (<span id="nb-joker">2</span>)</button>
+      <button class="btn btn-or" id="fait">C'est fait ✦</button>
+    </div>
+  </section>
+
+  <!-- 5. Dés -->
+  <section class="ecran" id="e-des">
+    <div class="tour-de"><span class="eyebrow">Les dés du désir</span><h2 id="des-qui"></h2></div>
+    <div class="centre" style="justify-content:flex-start">
+      <div class="des"><div class="de" id="d1">?</div><div class="de" id="d2">?</div><div class="de" id="d3">?</div></div>
+      <div class="phrase-des" id="phrase-des">Lancez les dés…</div>
+      <div class="pile" style="margin-top:1rem">
+        <button class="btn btn-or" id="lancer-des">Lancer les dés</button>
+        <button class="btn btn-ligne" id="des-fait" hidden>C'est fait ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Roue -->
+  <section class="ecran" id="e-roue">
+    <div class="tour-de"><span class="eyebrow">La roue des envies</span><h2 id="roue-qui"></h2></div>
+    <div class="roue-zone"><div class="pointe"></div><canvas id="roue" width="660" height="660"></canvas></div>
+    <div class="roue-res" id="roue-res"></div>
+    <div class="pile">
+      <button class="btn btn-or" id="tourner">Faire tourner</button>
+      <button class="btn btn-ligne" id="roue-fait" hidden>C'est fait ✦</button>
+    </div>
+  </section>
+
+  <!-- 7. Fin -->
+  <section class="ecran" id="e-fin">
+    <div class="centre">
+      <span class="eyebrow" id="fin-eyebrow">Fin de partie</span>
+      <h1 id="fin-titre"></h1>
+      <p id="fin-txt"></p>
+      <div class="pile" id="fin-actions"></div>
+    </div>
+  </section>
+</div>
+<div class="coeurs" id="coeurs"></div>
+
+<script src="config.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>

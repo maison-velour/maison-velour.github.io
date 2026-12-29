@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Velours — Coffrets de Saint-Valentin</title>
+<meta name="description" content="Coffrets sensuels en édition limitée pour la Saint-Valentin. Jeux à deux, massages, frissons. Envoi discret, livré avant le 14 février.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Maison Velours — L'art de se désirer">
+<meta property="og:description" content="Trois coffrets sensuels en édition limitée pour le 14 février. Envoi discret.">
+<meta name="theme-color" content="#0d0809">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b0a16'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='34' fill='%23c9a45c'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Symboles réutilisés -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gOr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ead3a0"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#8f6d30"/></linearGradient>
+    <symbol id="mono" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="38" fill="none" stroke="url(#gOr)" stroke-width="1"/>
+      <circle cx="40" cy="40" r="33" fill="none" stroke="url(#gOr)" stroke-width=".5"/>
+      <text x="40" y="51" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="32" fill="url(#gOr)">MV</text>
+    </symbol>
+    <symbol id="i-cartes" viewBox="0 0 32 32"><rect x="5" y="7" width="14" height="20" rx="2" transform="rotate(-12 12 17)"/><rect x="13" y="5" width="14" height="20" rx="2"/><path d="M20 12c-1.5-2-4 0-2 2l2 2 2-2c2-2-.5-4-2-2z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 32 32"><rect x="5" y="5" width="8" height="8"/><rect x="19" y="5" width="8" height="8"/><rect x="5" y="19" width="8" height="8"/><path d="M19 19h3v3h-3zM24 24h3v3h-3zM19 25h2M25 19h2"/></symbol>
+    <symbol id="i-huile" viewBox="0 0 32 32"><path d="M13 4h6v4h-6zM12 8h8l2 4v14a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V12z"/><path d="M16 15c-2 3-2 5 0 6 2-1 2-3 0-6z"/></symbol>
+    <symbol id="i-bougie" viewBox="0 0 32 32"><path d="M10 14h12v14H10z"/><path d="M16 14v-3"/><path d="M16 4c-2 3-2 5 0 6 2-1 2-3 0-6z"/></symbol>
+    <symbol id="i-ruban" viewBox="0 0 32 32"><path d="M4 12c8 0 16 8 24 8M4 20c8 0 16-8 24-8"/><circle cx="16" cy="16" r="2.5"/></symbol>
+    <symbol id="i-onde" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3"/><path d="M10 10a8.5 8.5 0 0 0 0 12M22 10a8.5 8.5 0 0 1 0 12M6 6a14 14 0 0 0 0 20M26 6a14 14 0 0 1 0 20"/></symbol>
+    <symbol id="i-choco" viewBox="0 0 32 32"><path d="M16 27C6 20 4 14 7 9.5 9.5 6 14 6.5 16 10c2-3.5 6.5-4 9-.5 3 4.5 1 10.5-9 17.5z"/><path d="M12 14l4 4 4-4"/></symbol>
+    <symbol id="i-colis" viewBox="0 0 32 32"><path d="M4 10l12-6 12 6v12l-12 6-12-6z"/><path d="M4 10l12 6 12-6M16 16v12"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M16 23c-3-2-4-3.5-3-5 1-1.2 2.5-.8 3 .3.5-1.1 2-1.5 3-.3 1 1.5 0 3-3 5z"/></symbol>
+    <symbol id="i-cadenas" viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="14" rx="2"/><path d="M11 14V9a5 5 0 0 1 10 0v5"/><circle cx="16" cy="21" r="1.6"/></symbol>
+  </defs>
+</svg>
+
+<!-- Porte d'âge -->
+<div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="age-titre">
+  <div class="age-boite">
+    <svg class="monogramme"><use href="#mono"/></svg>
+    <span class="eyebrow">Réservé aux adultes</span>
+    <h2 id="age-titre">Entrez dans la <em>Maison</em></h2>
+    <p>Ce site présente des articles de bien-être intime destinés aux personnes majeures. Confirmez-vous avoir 18 ans ou plus ?</p>
+    <div class="choix">
+      <button class="btn btn-or" id="age-oui">J'ai 18 ans ou plus</button>
+      <a class="btn btn-ligne" href="https://www.google.fr">Quitter</a>
+    </div>
+    <small>En entrant, vous acceptez nos <a href="cgv.html" style="text-decoration:underline">conditions de vente</a>.</small>
+  </div>
+</div>
+
+<div class="halo" id="halo"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><svg><use href="#mono"/></svg><span>Maison <em>Velours</em></span></a>
+    <ul>
+      <li><a href="#coffrets">Coffrets</a></li>
+      <li><a href="#quiz">Le quiz</a></li>
+      <li><a href="#jeu">Le jeu</a></li>
+      <li><a href="#carte">Votre mot</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a href="#coffrets" class="btn btn-or">Précommander</a>
+  </div>
+</header>
+
+<main>
+<!-- HÉROS -->
+<section class="hero">
+  <canvas id="poussiere"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Édition Saint-Valentin · <span data-edition>150</span> coffrets</span>
+      <h1>L'art de se <span class="script">désirer.</span></h1>
+      <p class="intro">Trois coffrets pensés pour faire durer le 14 février bien après minuit : des jeux à deux, des massages qui prennent leur temps, et quelques frissons que nous vous laissons découvrir.</p>
+      <div class="actions">
+        <a href="#coffrets" class="btn btn-or">Découvrir les coffrets</a>
+        <a href="#quiz" class="btn btn-ligne">Trouver le nôtre</a>
+      </div>
+      <div class="compte" id="compte">
+        <div class="lbl">Fin des précommandes dans</div>
+        <div><b data-j>00</b><span>jours</span></div>
+        <div><b data-h>00</b><span>heures</span></div>
+        <div><b data-m>00</b><span>min</span></div>
+        <div><b data-s>00</b><span>sec</span></div>
+      </div>
+    </div>
+
+    <div class="scene" id="scene" title="Ouvrir le coffret">
+      <div class="coffret">
+        <div class="face f-fond"></div>
+        <div class="face f-arriere"></div>
+        <div class="face f-gauche"></div>
+        <div class="face f-droite"></div>
+        <div class="face f-avant"><div class="ruban-v"></div><div class="marque">MAISON VELOURS</div></div>
+        <div class="couvercle"><div class="dessus">
+          <svg class="noeud" viewBox="0 0 92 60"><path d="M46 30C30 6 6 8 10 26s30 6 36 4zM46 30c16-24 40-22 36-4s-30 6-36 4z" fill="url(#gOr)" stroke="#8f6d30"/><path d="M46 30l-14 28M46 30l14 28" stroke="url(#gOr)" stroke-width="6"/><circle cx="46" cy="30" r="7" fill="#ead3a0"/></svg>
+        </div></div>
+      </div>
+      <div class="contenu">
+        <div class="objet"><div class="ico"><svg><use href="#i-cartes"/></svg></div>Cartes</div>
+        <div class="objet"><div class="ico"><svg><use href="#i-bougie"/></svg></div>Bougie</div>
+        <div class="objet"><div class="ico"><svg><use href="#i-huile"/></svg></div>Huile</div>
+        <div class="objet"><div class="ico"><svg><use href="#i-choco"/></svg></div>Chocolats</div>
+      </div>
+      <span class="indice">Touchez pour ouvrir</span>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau" aria-hidden="true"><div class="piste">
+  <span>Envoi discret, sans marque sur le colis</span><span>Livré avant le 14 février</span><span>Édition limitée</span><span>Paiement sécurisé par Stripe</span><span>Un jeu interactif dans chaque coffret</span>
+  <span>Envoi discret, sans marque sur le colis</span><span>Livré avant le 14 février</span><span>Édition limitée</span><span>Paiement sécurisé par Stripe</span><span>Un jeu interactif dans chaque coffret</span>
+</div></div>
+
+<!-- COFFRETS -->
+<section class="sec" id="coffrets">
+  <div class="wrap">
+    <div class="titre-sec revele">
+      <span class="eyebrow">La collection</span>
+      <h2>Trois coffrets, <em>trois humeurs</em></h2>
+      <p>Chaque coffret est assemblé à la main, glissé dans un écrin noir noué d'or et envoyé dans un colis neutre.</p>
+    </div>
+
+    <div class="packs">
+      <article class="pack revele" data-pack="decouverte">
+        <div class="lueur"></div>
+        <span class="num">N° I</span>
+        <h3>Découverte</h3>
+        <p class="accroche">Pour jouer, rire et oser un peu.</p>
+        <div class="visuel"><svg viewBox="0 0 200 130"><rect x="30" y="40" width="140" height="80" fill="#2a0a12" stroke="#c9a45c" stroke-width=".8"/><rect x="24" y="28" width="152" height="22" fill="#4a1020" stroke="#c9a45c" stroke-width=".8"/><rect x="94" y="28" width="12" height="92" fill="url(#gOr)"/><g transform="translate(118 6) rotate(14)"><rect width="38" height="54" rx="3" fill="#f5ece4"/><text x="19" y="34" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="22" fill="#6e1426">V</text></g><g transform="translate(48 10) rotate(-10)"><rect width="38" height="54" rx="3" fill="#6e1426" stroke="#c9a45c" stroke-width=".8"/></g></svg></div>
+        <ul>
+          <li>Jeu de 52 cartes Velours : vérités, actions et défis</li>
+          <li>Carte QR qui débloque le jeu interactif à deux</li>
+          <li>Dés du désir et roue des envies, dans le jeu</li>
+          <li>Niveaux Doux et Sensuel</li>
+          <li>Votre mot, écrit à la main sur une carte</li>
+        </ul>
+        <div class="bas"><div class="prix">34 €<small> TTC</small></div><button class="btn btn-or" data-commander="decouverte">Choisir</button></div>
+      </article>
+
+      <article class="pack vedette revele" data-pack="coquin">
+        <div class="lueur"></div>
+        <span class="badge">Le préféré</span>
+        <span class="num">N° II</span>
+        <h3>Coquin</h3>
+        <p class="accroche">Pour une nuit à la lueur des bougies.</p>
+        <div class="visuel"><svg viewBox="0 0 200 130"><rect x="30" y="40" width="140" height="80" fill="#3b0a16" stroke="#c9a45c" stroke-width=".8"/><rect x="24" y="28" width="152" height="22" fill="#6e1426" stroke="#c9a45c" stroke-width=".8"/><rect x="94" y="28" width="12" height="92" fill="url(#gOr)"/><rect x="128" y="2" width="24" height="34" rx="3" fill="#ead3a0" opacity=".9"/><path d="M140 2c-4-6 0-10 0-10s4 4 0 10" fill="#e9a35c"/><path d="M48 30c10-16 30-18 40-10" stroke="#a3243b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M60 14h14v18H60z" fill="#c9a45c" opacity=".85"/></svg></div>
+        <ul>
+          <li>Huile de massage sensuelle</li>
+          <li>Bougie parfumée</li>
+          <li>Kit de liens en satin et bandeau pour les yeux</li>
+          <li>Jeu interactif jusqu'au niveau Brûlant</li>
+          <li>Votre mot, écrit à la main sur une carte</li>
+        </ul>
+        <div class="bas"><div class="prix">69 €<small> TTC</small></div><button class="btn btn-or" data-commander="coquin">Choisir</button></div>
+      </article>
+
+      <article class="pack revele" data-pack="eros">
+        <div class="lueur"></div>
+        <span class="badge">Grand jeu</span>
+        <span class="num">N° III</span>
+        <h3>Éros</h3>
+        <p class="accroche">Pour qui aime perdre le contrôle.</p>
+        <div class="visuel"><svg viewBox="0 0 200 130"><rect x="30" y="40" width="140" height="80" fill="#1d0509" stroke="#c9a45c" stroke-width="1"/><rect x="24" y="28" width="152" height="22" fill="#3b0a16" stroke="#c9a45c" stroke-width="1"/><rect x="94" y="28" width="12" height="92" fill="url(#gOr)"/><rect x="88" y="34" width="24" height="10" fill="url(#gOr)"/><g fill="none" stroke="#c9a45c" stroke-width="1.2" opacity=".85"><path d="M60 18a14 14 0 0 1 0-20"/><path d="M52 24a24 24 0 0 1 0-32"/><path d="M140 18a14 14 0 0 0 0-20"/><path d="M148 24a24 24 0 0 0 0-32"/></g><circle cx="70" cy="8" r="4" fill="#a3243b"/><circle cx="130" cy="8" r="4" fill="#a3243b"/></svg></div>
+        <ul>
+          <li>Bougie de massage : la cire devient une huile tiède</li>
+          <li>Cartes défis</li>
+          <li>Bijou intime connecté, piloté à distance depuis le téléphone</li>
+          <li>Chocolats aphrodisiaques</li>
+          <li>Jeu complet avec le mode Télécommande</li>
+          <li>Votre mot, écrit à la main sur une carte</li>
+        </ul>
+        <div class="bas"><div class="prix">129 €<small> TTC</small></div><button class="btn btn-or" data-commander="eros">Choisir</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="sec" id="quiz" style="background:var(--noir-2)">
+  <div class="wrap">
+    <div class="titre-sec revele">
+      <span class="eyebrow">Le quiz · 30 secondes</span>
+      <h2>Quel coffret <em>vous ressemble</em> ?</h2>
+      <p>Cinq questions, aucune mauvaise réponse. Promis, on garde le secret.</p>
+    </div>
+    <div class="quiz revele" id="quiz-box">
+      <div class="barre"><i id="quiz-barre"></i></div>
+      <div id="quiz-contenu"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JEU -->
+<section class="sec" id="jeu">
+  <div class="wrap teaser">
+    <div class="revele">
+      <span class="eyebrow">Dans chaque coffret</span>
+      <h2>Un jeu à deux, <em>dans votre poche</em></h2>
+      <p>Scannez la carte QR de votre coffret : un jeu s'ouvre sur votre téléphone. Vous entrez vos deux prénoms, choisissez la température, et les cartes se révèlent tour à tour.</p>
+      <ul>
+        <li><b>Vérité, action, défi</b> au tour par tour</li>
+        <li><b>Les dés du désir</b> tirent un geste et un endroit</li>
+        <li><b>La roue des envies</b> décide pour vous</li>
+        <li><b>Trois niveaux</b> de Doux à Brûlant</li>
+        <li><b>Le mode Télécommande</b> pour le coffret Éros</li>
+      </ul>
+      <a href="jeu.html?demo=1" class="btn btn-ligne">Essayer la démo</a>
+    </div>
+    <div class="revele">
+      <div class="tel">
+        <div class="joueur">À toi, Léa</div>
+        <div class="mini-carte"><div class="in">
+          <div class="f f1">Velours</div>
+          <div class="f f2"><div><small>Action · Sensuel</small>Murmure à l'oreille de l'autre ce à quoi tu as pensé toute la journée.</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTE PERSONNALISÉE -->
+<section class="sec" id="carte" style="background:var(--noir-2)">
+  <div class="wrap">
+    <div class="titre-sec revele">
+      <span class="eyebrow">Votre mot</span>
+      <h2>Écrivez-lui <em>quelques mots</em></h2>
+      <p>Nous les recopions à la main sur la carte glissée dans le coffret. Retournez la carte pour voir le rendu.</p>
+    </div>
+    <div class="perso">
+      <div class="revele">
+        <div class="champ">
+          <label>Coffret</label>
+          <div class="choix-pack" id="choix-pack">
+            <button data-p="decouverte"><b>Découverte</b><span>34 €</span></button>
+            <button data-p="coquin" class="actif"><b>Coquin</b><span>69 €</span></button>
+            <button data-p="eros"><b>Éros</b><span>129 €</span></button>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="f-pour">Pour</label>
+          <input type="text" id="f-pour" maxlength="22" placeholder="Son prénom, ou un petit surnom">
+        </div>
+        <div class="champ">
+          <label for="f-msg">Votre message</label>
+          <textarea id="f-msg" rows="4" maxlength="200" placeholder="Ce soir, c'est moi qui décide…"></textarea>
+          <div class="compteur"><span id="f-compte">0</span> / 200</div>
+          <div class="styles" id="idees">
+            <button type="button">Ce soir, c'est moi qui décide.</button>
+            <button type="button">Ouvre-moi quand nous serons seuls.</button>
+            <button type="button">J'ai encore envie de toi, comme au premier jour.</button>
+          </div>
+        </div>
+        <div class="champ">
+          <label>Écriture</label>
+          <div class="styles" id="styles">
+            <button type="button" data-s="manuscrit" class="actif">Manuscrite</button>
+            <button type="button" data-s="serif">Classique</button>
+          </div>
+        </div>
+        <div class="champ">
+          <label for="f-de">Signé</label>
+          <input type="text" id="f-de" maxlength="22" placeholder="Votre prénom, ou un mystère">
+        </div>
+        <div class="recap">
+          <div class="prix" id="perso-prix">69 €<small> TTC</small></div>
+          <button class="btn btn-or" id="perso-commander">Commander ce coffret</button>
+        </div>
+        <p class="note">Au paiement, collez votre message dans le champ « Message pour la carte » : nous le copions pour vous au moment du clic.</p>
+      </div>
+      <div class="carte-zone revele">
+        <div>
+          <div class="carte" id="carte-apercu">
+            <div class="cote recto">
+              <span class="pour">Pour</span>
+              <div class="nom" id="c-pour">vous</div>
+              <svg class="sceau"><use href="#mono"/></svg>
+            </div>
+            <div class="cote verso">
+              <div class="msg manuscrit" id="c-msg">Ce soir, c'est moi qui décide…</div>
+              <div class="sign" id="c-de">— Un mystère</div>
+              <svg class="qr" viewBox="0 0 32 32" fill="none" stroke="#6e1426" stroke-width="1.4"><use href="#i-qr"/></svg>
+            </div>
+          </div>
+          <p class="tourner" style="text-align:center">Touchez la carte pour la retourner</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="titre-sec revele">
+      <span class="eyebrow">Précommande</span>
+      <h2>Du clic <em>au frisson</em></h2>
+    </div>
+    <div class="etapes">
+      <div class="revele"><h3>Vous précommandez</h3><p>Jusqu'au <strong>7 février</strong> minuit. Le paiement est sécurisé par Stripe.</p></div>
+      <div class="revele"><h3>Nous assemblons</h3><p>Chaque coffret est préparé à la main et votre mot est écrit sur sa carte.</p></div>
+      <div class="revele"><h3>Colis discret</h3><p>Envoi suivi entre le 3 et le 10 février, dans un carton neutre, sans logo ni mention du contenu.</p></div>
+      <div class="revele"><h3>Le 14 février</h3><p>Vous ouvrez l'écrin, scannez la carte, et la soirée commence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENTS -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="engag revele">
+      <div><svg><use href="#i-colis"/></svg><h3>Discrétion absolue</h3><p>Colis neutre, intitulé sobre sur votre relevé bancaire, aucune donnée revendue.</p></div>
+      <div><svg><use href="#i-cal"/></svg><h3>Avant le 14</h3><p>Toute précommande passée avant le 7 février est expédiée à temps pour la Saint-Valentin.</p></div>
+      <div><svg><use href="#i-cadenas"/></svg><h3>Choisi avec soin</h3><p>Des produits conformes aux normes européennes, scellés, et sélectionnés un par un.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:var(--noir-2)">
+  <div class="wrap">
+    <div class="titre-sec revele"><span class="eyebrow">Questions</span><h2>Tout ce que vous <em>n'osez pas</em> demander</h2></div>
+    <div class="faq revele">
+      <details><summary>Le colis est-il vraiment discret ?</summary><p>Oui. Le carton est neutre, sans logo, et l'étiquette ne mentionne pas le contenu. L'écrin Maison Velours n'apparaît qu'à l'ouverture.</p></details>
+      <details><summary>Quand vais-je recevoir mon coffret ?</summary><p>Les coffrets sont expédiés entre le 3 et le 10 février en envoi suivi. Toute précommande passée avant le 7 février minuit arrive avant le 14 février en France métropolitaine.</p></details>
+      <details><summary>Comment fonctionne le jeu interactif ?</summary><p>Une carte QR se trouve dans l'écrin. Scannez-la avec votre téléphone : le jeu s'ouvre dans le navigateur, sans application à installer. Vous entrez vos deux prénoms, choisissez votre niveau, et vous vous passez le téléphone à chaque tour.</p></details>
+      <details><summary>Et le jouet connecté du coffret Éros ?</summary><p>C'est un bijou intime discret, rechargeable, qui se pilote depuis l'application de son fabricant. Vous pouvez le contrôler dans la même pièce ou à distance, même si vous êtes dans deux villes différentes.</p></details>
+      <details><summary>Puis-je retourner un coffret ?</summary><p>Pour des raisons d'hygiène, les produits intimes descellés ne peuvent être ni repris ni échangés (article L221-28 du Code de la consommation). Un coffret encore scellé peut être retourné sous 14 jours. Si un produit arrive abîmé, nous le remplaçons.</p></details>
+      <details><summary>Que verra-t-on sur mon relevé bancaire ?</summary><p>Un intitulé sobre, sans référence au contenu du coffret.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap revele">
+    <span class="eyebrow">Plus que <span data-jours-fin>…</span> jours pour précommander</span>
+    <h2>Le 14 février <span class="script">commence ici.</span></h2>
+    <a href="#coffrets" class="btn btn-or">Choisir mon coffret</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#" class="logo"><svg><use href="#mono"/></svg><span>Maison <em>Velours</em></span></a>
+    <nav>
+      <a href="cgv.html">Conditions de vente</a>
+      <a href="mentions.html">Mentions légales</a>
+      <a href="mentions.html#confidentialite">Confidentialité</a>
+      <a data-email href="#">Contact</a>
+      <a data-insta href="#" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <p class="legal">Vente réservée aux personnes majeures. Produits de bien-être intime conformes aux normes européennes. © 2027 Maison Velours, boutique éphémère de Saint-Valentin.</p>
+  </div>
+</footer>
+
+<div class="cta-mobile" id="cta-mobile"><a href="#coffrets" class="btn btn-or">Précommander, avant le 7 février</a></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
