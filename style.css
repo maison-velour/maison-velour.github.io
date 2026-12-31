@@ -90,7 +90,8 @@ section{position:relative}
 /* ---------- héros ---------- */
 .hero{height:calc(100svh - 104px);min-height:560px;display:flex;align-items:flex-end}
 .hero .media{position:absolute;inset:0}
-.hero .media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,10,10,0) 40%,rgba(12,10,10,.85))}
+.hero .media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,10,10,.15) 0%,rgba(12,10,10,.1) 30%,rgba(12,10,10,.75) 68%,rgba(12,10,10,.95))}
+@media(max-width:700px){.hero .media::before{background:linear-gradient(180deg,rgba(12,10,10,.1) 0%,rgba(12,10,10,.55) 38%,rgba(12,10,10,.92) 62%,#0c0a0a)}.hero .media img{object-position:50% 20%}}
 .hero .wrap{position:relative;z-index:2;padding-bottom:clamp(3rem,8vh,6rem);display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;flex-wrap:wrap}
 .hero h1{font-size:clamp(3.4rem,9vw,8.5rem);line-height:.95}
 .hero h1 em{display:block;padding-left:.6em}
@@ -304,3 +305,5 @@ input::placeholder,textarea::placeholder{color:#6f6560}
 .a-completer{background:rgba(184,154,99,.18);color:var(--or-clair);padding:0 .3em}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revele{opacity:1;transform:none}}
+
+.note-visuel{font-size:.72rem;color:var(--gris,#958a85);margin-top:.8rem;letter-spacing:.02em}

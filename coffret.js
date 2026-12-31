@@ -23,7 +23,7 @@
   const v = VARIANTES[id], VAR = [v, "v3", "v2"];
   const vue = n => `<div class="media principale ${VAR[n - 1]}" data-src="photos/${id}-${n}.jpg" data-alt="Coffret ${c.nom}, vue ${n}" data-titre="${c.nom}"></div>`;
   $("#galerie").innerHTML = vue(1) + `<div class="vignettes">${[1, 2, 3].map(n =>
-    `<button class="${n === 1 ? "actif" : ""}" data-n="${n}" aria-label="Vue ${n}"><div class="media ${VAR[n - 1]}" data-src="photos/${id}-${n}.jpg"></div></button>`).join("")}</div>`;
+    `<button class="${n === 1 ? "actif" : ""}" data-n="${n}" aria-label="Vue ${n}"><div class="media ${VAR[n - 1]}" data-src="photos/${id}-${n}.jpg"></div></button>`).join("")}</div><p class="note-visuel">Visuels d'illustration, non contractuels. Le contenu exact est détaillé ci-contre.</p>`;
   $$(".vignettes button").forEach(b => b.onclick = () => {
     $(".galerie .principale").outerHTML = vue(+b.dataset.n);
     $$(".vignettes button").forEach(x => x.classList.toggle("actif", x === b));
